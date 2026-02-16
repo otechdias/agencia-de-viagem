@@ -1,0 +1,196 @@
+.container {
+  background: #fff;
+}
+
+.caseStudies {
+  text-align: center;
+  padding: 40px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-inline: 8vw;
+
+  h2 {
+    color: black;
+    font-family: "Montserrat", sans-serif;
+    font-size: 32px;
+    margin-bottom: 20px;
+  }
+
+  .categories {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+
+    button {
+      color: #000;
+      font-family: "Montserrat", sans-serif;
+
+      border: none;
+      background: none;
+      padding: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      color: #777;
+      transition: color 0.3s ease;
+
+      &.active {
+        color: black;
+        font-weight: bold;
+        border-bottom: 2px solid black;
+        @media screen and (max-width: 768px) {
+          border-bottom: none;
+        }
+      }
+
+      &:hover {
+        color: black;
+      }
+    }
+  }
+
+  .grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    transition: all 0.5s ease;
+
+    .item {
+      position: relative;
+      width: 355px;
+      height: 450px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s ease, opacity 0.3s ease, order 0.5s ease; // Adiciona transição para a ordem
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+      }
+
+      .overlay {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        background: rgba(0, 0, 0, 0.6);
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        padding-inline: 5%;
+        opacity: 1;
+        transition: opacity 0.3s ease;
+
+        h5 {
+          color: #fff;
+          font-size: 24px;
+        }
+
+        p {
+          color: #fff;
+
+          font-size: 18px;
+        }
+
+        .arrow {
+          position: absolute;
+          top: 15px;
+          right: 15px;
+          width: 30px;
+          height: auto;
+          opacity: 0.8;
+        }
+      }
+
+      &:hover img {
+        transform: scale(1.1);
+      }
+
+      &:hover .overlay {
+        opacity: 1;
+      }
+
+      &.hidden {
+        display: none;
+        transform: scale(0.7); // Efeito de zoom-out
+        opacity: 0.5; // Torna semi-transparente
+        order: 1; // Move os cartões não selecionados para baixo
+      }
+
+      &:not(.hidden) {
+        order: -1; // Move os cartões selecionados para o topo
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .caseStudies {
+    padding-inline: 4vw;
+    padding-block: 50px; /* Diminuindo o padding geral */
+    flex-direction: column;
+
+    h2 {
+      font-size: 20px; /* Título menor */
+      margin-bottom: 15px; /* Ajusta o espaçamento inferior do título */
+    }
+  }
+
+  .categories {
+    display: flex;
+    flex-direction: column; /* Colocando os botões em uma coluna */
+    align-items: center; /* Centralizando os botões */
+    gap: 10px; /* Espaçamento entre os botões */
+    margin-bottom: 20px; /* Adiciona espaço abaixo das categorias */
+
+    button {
+      font-size: 14px; /* Fonte menor */
+      padding: 6px 12px; /* Padding ajustado nos botões */
+      width: 100%; /* Cada botão ocupa 100% da largura disponível */
+      max-width: none; /* Remove qualquer limite de largura */
+      text-align: center; /* Centraliza o texto nos botões */
+      position: relative; /* Para permitir a linha embaixo */
+
+      &.active {
+        border-bottom: none;
+      }
+
+      &.active::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: fit-content; /* Ajusta a linha ao tamanho do texto */
+        height: 2px;
+        background-color: black;
+        display: block;
+        padding-inline: 10px; /* Opcional: ajusta o espaçamento lateral */
+        margin-top: 5px;
+      }
+    }
+  }
+
+  .grid {
+    display: flex;
+    flex-direction: column; /* Organiza os itens em coluna */
+    gap: 15px; /* Espaço entre os itens da grade */
+    align-items: center; /* Centraliza os itens da grid */
+
+    .item {
+      width: 100%; /* Itens ocupam 100% da largura do container */
+      height: auto; /* Ajusta a altura automaticamente */
+      max-width: 300px; /* Define um limite de largura para não ficar muito grande */
+      transition: transform 0.3s ease, opacity 0.3s ease;
+
+      img {
+        object-fit: cover; /* Mantém a proporção da imagem */
+      }
+    }
+  }
+}
